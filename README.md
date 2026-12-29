@@ -18,7 +18,7 @@ Intended users are retail buyers and store managers. Enter the days until the ne
 
 Open the app and select **Try example**. These are fictional inputs for checking the calculation. At five units per day the first item needs 60 units for twelve days. With 40 on hand, order 20. The third item may run out before delivery.
 
-The release passes this example when the headline reads **2**, all rows appear in the breakdown and editing any input hides the previous result. No adoption or impact figures have been assumed.
+The example passes when the headline reads **2**, all rows appear in the breakdown and editing any input hides the previous result. No adoption or impact figures have been assumed.
 
 ### Compare two options
 
@@ -81,4 +81,8 @@ Open http://127.0.0.1:8080. For GitHub Pages select GitHub Actions under Setting
 
 ## Unconfirmed requirements
 
-The target country, language and accessibility requirements, deployment owner, budget, deadlines, compliance review and any provider contracts remain unknown. This is a single-user starter for evaluation. Confirm these details and conduct user acceptance testing before an operational rollout.
+The target country, language and accessibility requirements, deployment owner, budget, deadlines, compliance review and any provider contracts remain unknown. This release targets individual, browser-only use. Confirm these details and conduct user acceptance testing before an operational rollout.
+
+## Release and privacy
+
+Verify current demand, deliveries in transit and supplier constraints before ordering. See the [deployment, data handling and recovery checklist](RELEASE.md).
