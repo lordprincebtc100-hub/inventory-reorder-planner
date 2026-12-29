@@ -1,10 +1,14 @@
 # Inventory Reorder Planner
 
-## Project description
-
 Estimate how many units to reorder for each product and spot items that may sell out before the next delivery.
 
 The planner estimates demand through delivery, the next review period and your safety buffer. It subtracts stock on hand and rounds the order up to whole units.
+
+## Stock at the delivery boundary
+
+At two units per day with five days until delivery, ten units cover the lead time exactly. Nine units trigger an early shortage warning.
+
+[Calculation](site/engine.js) · [Regression test](tests/engine.test.js) · [Related work: Supplier Bid Comparison](https://github.com/lordprincebtc100-hub/supplier-bid-comparison) · [Portfolio](https://github.com/lordprincebtc100-hub/data-analysis-portfolio)
 
 ## How to use it
 
@@ -78,10 +82,6 @@ python3 -m http.server 8080 --bind 127.0.0.1 --directory site
 ```
 
 Open http://127.0.0.1:8080. For GitHub Pages select GitHub Actions under Settings → Pages, then run **Test and publish** manually from main. Pushes run tests only.
-
-## Unconfirmed requirements
-
-The target country, language and accessibility requirements, deployment owner, budget, deadlines, compliance review and any provider contracts remain unknown. This release targets individual, browser-only use. Confirm these details and conduct user acceptance testing before an operational rollout.
 
 ## Release and privacy
 

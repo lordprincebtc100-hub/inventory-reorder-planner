@@ -43,3 +43,9 @@ test("reject malformed shapes and preserve the original inputs", () => {
   calculate(options, rows);
   assert.deepEqual(example, copy);
 });
+
+test("Stock at the delivery boundary", () => {
+  const rows = calculate([7, 2], [[10, 2, 5], [9, 2, 5]])[2];
+  assert.equal(rows[0][0], "Reorder");
+  assert.equal(rows[1][0], "Short before delivery");
+});
