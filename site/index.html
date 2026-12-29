@@ -68,8 +68,13 @@
           With 40 on hand, order 20. The third item may run out before delivery.
         </p>
         <p>
-          Demand is assumed constant. Zero demand requires no order. Targets
-          round upward. Review minimum supplier pack sizes separately.
+          Demand is assumed constant. Optional confirmed inbound units and their
+          expected arrival account for one existing receipt per item. A later
+          receipt cannot erase an earlier stockout, so the proposed order covers
+          demands through the horizon and any interim gap before that receipt.
+          A pre-delivery shortage may require expediting or a separate action.
+          Unmet demand is modeled as backlogged; this is a planning estimate.
+          Review minimum supplier pack sizes separately.
         </p>
       </details>
       <footer>

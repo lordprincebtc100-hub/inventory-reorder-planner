@@ -54,6 +54,19 @@ def check(browser, directory):
             page.click("#unpin")
             page.click("#add")
             page.locator("fieldset button").last.click()
+            page.once("dialog", lambda dialog: dialog.accept())
+            page.click("#clear")
+            page.locator("#settings input").nth(0).fill("7")
+            page.locator("#settings input").nth(1).fill("2")
+            for idx, value in enumerate(["9", "2", "5", "3", "4"], start=1):
+                page.locator("#entries input").nth(idx).fill(value)
+            page.click(".primary")
+            assert "Reorder · Order 16" in page.inner_text("#result")
+            assert "Short before delivery" not in page.locator("#result > section").first.inner_text()
+            page.locator("#entries input").nth(5).fill("5")
+            page.click(".primary")
+            assert "Short before delivery" in page.locator("#result > section").first.inner_text()
+            assert "Possible shortage before delivery 1 units" in page.locator("#result > section").first.inner_text()
         assert not errors, errors
         assert page.evaluate("document.documentElement.scrollWidth<=innerWidth"), (directory, width)
         if width == 320 and os.getenv("AXE_JS"):
