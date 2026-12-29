@@ -1,5 +1,9 @@
 # Inventory Reorder Planner
 
+[Open calculator](https://inventory-reorder-planner.humaneadage4096.chatgpt.site)
+
+**Scenario** · Every delivery takes two extra days. The comparison keeps all other inputs fixed. Save plan downloads the current inputs and labels as unencrypted JSON. Open saved plan validates the file and recalculates results. Pinned comparisons are temporary.
+
 Estimate how many units to reorder for each product and spot items that may sell out before the next delivery.
 
 The planner estimates demand through delivery, the next review period and your safety buffer. It subtracts stock on hand and rounds the order up to whole units.
