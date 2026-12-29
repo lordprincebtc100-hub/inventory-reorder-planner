@@ -1,0 +1,12 @@
+{
+  "name": "inventory-reorder-planner",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "description": "Estimate how many units to reorder for each product and spot items that may sell out before the next delivery."
+}
