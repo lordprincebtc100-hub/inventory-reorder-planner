@@ -6,27 +6,33 @@ export const scenario = "Every delivery takes two extra days";
 export function stress(settings, entries) {
   const options = settings.slice();
   const rows = entries.map(row => row.slice());
-  for (const row of rows) row[2] = Number(row[2]) + 2;
+  for (const row of rows) {
+    row[2] = Number(row[2]) + 2;
+    if (row.length === 5 && Number(row[3]) > 0) row[4] = Number(row[4]) + 2;
+  }
   return calculate(options, rows);
 }
 
-const format = "inventory-reorder-planner/v1";
+const format = "inventory-reorder-planner/v2";
+const legacyFormat = "inventory-reorder-planner/v1";
 export function encode(options, rows, labels) {
   return JSON.stringify({ format, options, rows, labels }, null, 2);
 }
 
 export function decode(text) {
   const data = JSON.parse(text);
-  if (data?.format !== format) throw Error("Choose a plan saved by this calculator.");
+  if (![format, legacyFormat].includes(data?.format)) throw Error("Choose a plan saved by this calculator.");
   const { options, rows, labels } = data;
   const valid = value => typeof value === "string" && value.length <= 30 && !/[\r\n]/.test(value);
   if (!Array.isArray(options) || !options.every(valid) ||
-      !Array.isArray(rows) || !rows.every(row => Array.isArray(row) && row.every(valid)) ||
+      !Array.isArray(rows) || !rows.every(row => Array.isArray(row) && row.length === (data.format === legacyFormat ? 3 : 5) && row.every(valid)) ||
       !Array.isArray(labels) || labels.length !== rows.length ||
       !labels.every(s => typeof s === "string" && s.length <= 45 && !/[\x00-\x1f]/.test(s)))
     throw Error("Invalid plan fields.");
   calculate(options, rows);
   // The calculator accepts surrounding spaces in pasted numeric fields.
   // Normalise them when reopening older plans as well.
-  return [options.map(s => s.trim()), rows.map(row => row.map(s => s.trim())), labels];
+  const normalised = rows.map(row => row.map(s => s.trim()));
+  if (data.format === legacyFormat) for (const row of normalised) row.push("", "");
+  return [options.map(s => s.trim()), normalised, labels];
 }

@@ -2,11 +2,11 @@
 
 [Open calculator](https://inventory-reorder-planner.humaneadage4096.chatgpt.site)
 
-**Scenario** · Every delivery takes two extra days. The comparison keeps all other inputs fixed. Save plan downloads the current inputs and labels as unencrypted JSON. Open saved plan validates the file and recalculates results. Pinned comparisons are temporary.
+**Scenario** · Every delivery takes two extra days. The comparison keeps all other inputs fixed. Save plan downloads the current inputs and labels as unencrypted JSON. Open saved plan validates the file and recalculates results. Existing v1 plans reopen with both optional inbound fields blank; v2 saves include the inbound fields. Pinned comparisons are temporary.
 
 Estimate how many units to reorder for each product and spot items that may sell out before the next delivery.
 
-The planner estimates demand through delivery, the next review period and your safety buffer. It subtracts stock on hand and rounds the order up to whole units.
+The planner estimates demand through delivery, the next review period and your safety buffer. It subtracts stock on hand and one optional confirmed receipt per item while checking delivery before intervening stock exhaustion; the order rounds up to whole units. The +2-day stress scenario delays both the planned order and the confirmed receipt.
 
 ## Stock at the delivery boundary
 
@@ -16,7 +16,7 @@ At two units per day with five days until delivery, ten units cover the lead tim
 
 ## How to use it
 
-Intended users are retail buyers and store managers. Enter the days until the next order review and a safety buffer in days. For each product enter usable stock, typical daily sales and supplier delivery time. Assume no orders are already on the way.
+Intended users are retail buyers and store managers. Enter the days until the next order review and a safety buffer in days. For each product enter usable stock, typical daily sales and supplier delivery time. If an order is already on the way, enter its confirmed inbound units and expected arrival days. Leave both blank if there is no receipt. The model checks one existing receipt per item and does not place orders or predict actual demand.
 
 **Features** — Estimate whole-unit quantities and flag stock likely to run out before replenishment. Users can add, remove and edit rows, calculate, clear, load a worked example and print the result.
 
@@ -56,6 +56,8 @@ The HTTPS host serves static files only. The DOM holds one editable plan plus an
 | Units on hand | 0.0 to 10000000.0, up to 0 decimal places |
 | Units sold per day | 0.0 to 100000.0, up to 2 decimal places |
 | Delivery days | 0.0 to 365.0, up to 0 decimal places |
+| Confirmed inbound units (optional) | 0 to 10000000, whole units |
+| Inbound arrival days (optional) | 0 to 365, whole days; required for positive inbound units |
 
 `site/engine.js` parses decimal text to scaled integers, validates ranges and calculates the report. `site/app.js` reads the form and renders text safely. A recalculation visits each row a bounded number of times. Runtime and report space grow linearly with the row count.
 
@@ -63,7 +65,7 @@ The HTTPS host serves static files only. The DOM holds one editable plan plus an
 
 ## Failure handling
 
-Demand is assumed constant. Zero demand requires no order. Targets round upward. Review minimum supplier pack sizes separately. Missing fields, negatives, unsupported precision and out-of-range inputs block calculation. Use a decimal point without grouping separators. Row labels may repeat and each entry counts separately. Removing the last row leaves a blank row. Replacing an edited plan asks for confirmation.
+Demand is assumed constant and unmet demand is modeled as backlogged. Zero demand requires no order. Targets round upward. An existing receipt after the horizon does not reduce the reorder. A receipt after the planned order arrival can reduce the final gap, but not the amount needed before that later receipt. A receipt after stock exhaustion cannot remove the earlier shortage warning; the report estimates the timing and units short before the planned delivery. Verify actual dates, demand and expediting options. Review minimum supplier pack sizes separately. Missing fields, negatives, unsupported precision and out-of-range inputs block calculation. Use a decimal point without grouping separators. Row labels may repeat and each entry counts separately. Removing the last row leaves a blank row. Replacing an edited plan asks for confirmation.
 
 No runtime API calls means no API quota or retry loop. If a static asset fails, restore connectivity and reload before entering data. For host HTTP 429 responses, respect Retry-After and avoid repeated refreshes. A failed print can be retried while the plan is open. Unsaved work can be lost on navigation.
 
